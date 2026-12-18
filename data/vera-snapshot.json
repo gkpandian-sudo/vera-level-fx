@@ -1,31 +1,31 @@
 {
-  "fetchedAt": "2026-12-17T01:53:11Z",
+  "fetchedAt": "2026-12-18T00:53:59Z",
   "account": {
     "id": 12044019,
     "name": "Vera Level",
     "accountId": 7916030,
-    "gain": -99.4,
-    "absGain": -58.47,
-    "daily": -1.69,
-    "monthly": -40.05,
+    "gain": -99.38,
+    "absGain": -58.14,
+    "daily": -1.67,
+    "monthly": -39.77,
     "withdrawals": 1765,
     "deposits": 6201.08,
-    "interest": -301.9,
-    "profit": -3623.74,
-    "balance": 808.56,
+    "interest": -304.55,
+    "profit": -3603.38,
+    "balance": 829.14,
     "drawdown": 99.89,
-    "equity": 184.93,
-    "equityPercent": 22.87,
+    "equity": 353.06,
+    "equityPercent": 42.58,
     "demo": false,
-    "lastUpdateDate": "12/16/2026 20:25",
+    "lastUpdateDate": "12/17/2026 18:31",
     "creationDate": "05/16/2026 13:58",
     "firstTradeDate": "02/20/2026 00:00",
     "tracking": 0,
     "views": 0,
-    "commission": -481.18,
+    "commission": -482.84,
     "currency": "USD",
     "profitFactor": 0.78,
-    "pips": 31294.4,
+    "pips": 33005.8,
     "portfolio": "",
     "invitationUrl": "",
     "server": {
@@ -33,8 +33,8 @@
     },
     "trades": 968,
     "winRate": 90.0,
-    "todayDaily": 0.0,
-    "todayProfit": -7.28
+    "todayDaily": 0.01,
+    "todayProfit": 7.29
   },
   "openTrades": [
     {
@@ -49,9 +49,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -31.88,
-      "pips": -461.5,
-      "swap": 0.93,
+      "profit": -27.71,
+      "pips": -400.4,
+      "swap": 1.01,
       "magic": "74638"
     },
     {
@@ -66,9 +66,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -60.88,
-      "pips": -440.6,
-      "swap": 1.76,
+      "profit": -52.52,
+      "pips": -379.5,
+      "swap": 1.91,
       "magic": "74638"
     },
     {
@@ -83,9 +83,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -57.41,
-      "pips": -415.5,
-      "swap": 1.76,
+      "profit": -49.05,
+      "pips": -354.4,
+      "swap": 1.91,
       "magic": "74638"
     },
     {
@@ -100,9 +100,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -79.9,
-      "pips": -385.5,
-      "swap": 2.53,
+      "profit": -67.34,
+      "pips": -324.4,
+      "swap": 2.76,
       "magic": "74638"
     },
     {
@@ -117,9 +117,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -96.86,
-      "pips": -350.5,
-      "swap": 2.77,
+      "profit": -80.1,
+      "pips": -289.4,
+      "swap": 3.07,
       "magic": "74638"
     },
     {
@@ -134,9 +134,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -106.12,
-      "pips": -307.2,
-      "swap": 3.49,
+      "profit": -85.15,
+      "pips": -246.1,
+      "swap": 3.87,
       "magic": "74638"
     },
     {
@@ -151,9 +151,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -88.88,
-      "pips": -257.3,
-      "swap": 3.04,
+      "profit": -67.88,
+      "pips": -196.2,
+      "swap": 3.42,
       "magic": "74638"
     },
     {
@@ -168,9 +168,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -67.26,
-      "pips": -194.7,
-      "swap": 1.37,
+      "profit": -46.22,
+      "pips": -133.6,
+      "swap": 1.75,
       "magic": "74638"
     },
     {
@@ -185,13 +185,35 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -41.52,
-      "pips": -120.2,
-      "swap": 0.26,
+      "profit": -20.45,
+      "pips": -59.1,
+      "swap": 0.64,
       "magic": "74638"
+    }
+  ],
+  "history": [
+    {
+      "openTime": "12/17/2026 16:10",
+      "closeTime": "12/17/2026 17:39",
+      "symbol": "AUDCAD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.06"
+      },
+      "openPrice": 0.92816,
+      "closePrice": 0.92918,
+      "tp": 0,
+      "sl": 0,
+      "pips": 10.2,
+      "profit": 3.81,
+      "comment": "ETF - I",
+      "interest": 0,
+      "commission": -0.42
     },
     {
       "openTime": "12/15/2026 18:40",
+      "closeTime": "12/17/2026 15:01",
       "symbol": "AUDCAD",
       "action": "Buy",
       "sizing": {
@@ -199,16 +221,208 @@
         "value": "0.05"
       },
       "openPrice": 0.92798,
+      "closePrice": 0.929,
       "tp": 0,
       "sl": 0,
+      "pips": 10.2,
+      "profit": 3.68,
       "comment": "ETF - I",
-      "profit": -11.16,
-      "pips": -32.3,
-      "swap": 0.13,
-      "magic": "74638"
+      "interest": 0.51,
+      "commission": -0.36
+    },
+    {
+      "openTime": "12/16/2026 23:54",
+      "closeTime": "12/17/2026 01:02",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3657.54,
+      "closePrice": 3660.01,
+      "tp": 0,
+      "sl": 0,
+      "pips": 247,
+      "profit": 0.81,
+      "comment": "ETF-II[T1/S01]",
+      "interest": -1.58,
+      "commission": -0.08
+    },
+    {
+      "openTime": "12/16/2026 23:42",
+      "closeTime": "12/17/2026 01:02",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3659.35,
+      "closePrice": 3660,
+      "tp": 0,
+      "sl": 0,
+      "pips": 65,
+      "profit": -1.01,
+      "comment": "ETF-II[T1/S01]",
+      "interest": -1.58,
+      "commission": -0.08
+    },
+    {
+      "openTime": "12/16/2026 23:30",
+      "closeTime": "12/16/2026 23:37",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3660.15,
+      "closePrice": 3660.6,
+      "tp": 0,
+      "sl": 0,
+      "pips": 45,
+      "profit": 0.37,
+      "comment": "ETF-II[T1/S01]",
+      "interest": 0,
+      "commission": -0.08
+    },
+    {
+      "openTime": "12/16/2026 23:24",
+      "closeTime": "12/16/2026 23:26",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3657.98,
+      "closePrice": 3658.64,
+      "tp": 0,
+      "sl": 0,
+      "pips": 66,
+      "profit": 0.58,
+      "comment": "ETF-II[T1/S01]",
+      "interest": 0,
+      "commission": -0.08
+    },
+    {
+      "openTime": "12/16/2026 23:18",
+      "closeTime": "12/16/2026 23:19",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3656.98,
+      "closePrice": 3658.1,
+      "tp": 0,
+      "sl": 0,
+      "pips": 112,
+      "profit": 1.04,
+      "comment": "ETF-II[T1/S01]",
+      "interest": 0,
+      "commission": -0.08
+    },
+    {
+      "openTime": "12/16/2026 23:01",
+      "closeTime": "12/16/2026 23:13",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3653.34,
+      "closePrice": 3657.2,
+      "tp": 0,
+      "sl": 0,
+      "pips": 386,
+      "profit": 3.78,
+      "comment": "ETF-II[T1/S01]",
+      "interest": 0,
+      "commission": -0.08
+    },
+    {
+      "openTime": "12/16/2026 23:00",
+      "closeTime": "12/16/2026 23:13",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3658.78,
+      "closePrice": 3657.2,
+      "tp": 0,
+      "sl": 0,
+      "pips": -158,
+      "profit": -1.66,
+      "comment": "ETF-II[T1/S01]",
+      "interest": 0,
+      "commission": -0.08
+    },
+    {
+      "openTime": "12/16/2026 22:54",
+      "closeTime": "12/16/2026 22:55",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3654.6,
+      "closePrice": 3655.14,
+      "tp": 0,
+      "sl": 0,
+      "pips": 54,
+      "profit": 0.46,
+      "comment": "ETF-II[T1/S01]",
+      "interest": 0,
+      "commission": -0.08
+    },
+    {
+      "openTime": "12/16/2026 22:38",
+      "closeTime": "12/16/2026 22:51",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3650.08,
+      "closePrice": 3655.58,
+      "tp": 0,
+      "sl": 0,
+      "pips": 550,
+      "profit": 5.42,
+      "comment": "ETF-II[T1/S01]",
+      "interest": 0,
+      "commission": -0.08
+    },
+    {
+      "openTime": "12/16/2026 22:31",
+      "closeTime": "12/16/2026 22:35",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3651.17,
+      "closePrice": 3652.98,
+      "tp": 0,
+      "sl": 0,
+      "pips": 181,
+      "profit": 1.73,
+      "comment": "ETF-II[T1/S01]",
+      "interest": 0,
+      "commission": -0.08
     },
     {
       "openTime": "12/16/2026 22:24",
+      "closeTime": "12/16/2026 22:27",
       "symbol": "XAUUSD",
       "action": "Buy",
       "sizing": {
@@ -216,16 +430,15 @@
         "value": "0.01"
       },
       "openPrice": 3648.91,
+      "closePrice": 3650.34,
       "tp": 0,
       "sl": 0,
+      "pips": 143,
+      "profit": 1.35,
       "comment": "ETF-II[T1/S01]",
-      "profit": 0.2,
-      "pips": 20,
-      "swap": 0,
-      "magic": "1234"
-    }
-  ],
-  "history": [
+      "interest": 0,
+      "commission": -0.08
+    },
     {
       "openTime": "12/16/2026 22:13",
       "closeTime": "12/16/2026 22:20",
@@ -738,253 +951,6 @@
       "comment": "TOL LANGIT ETF - V.1[sl 3683.42]",
       "interest": 0,
       "commission": -0.28
-    },
-    {
-      "openTime": "12/14/2026 04:00",
-      "closeTime": "12/14/2026 04:31",
-      "symbol": "AUDCAD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.06"
-      },
-      "openPrice": 0.93666,
-      "closePrice": 0.93766,
-      "tp": 0,
-      "sl": 0,
-      "pips": 10,
-      "profit": 3.75,
-      "comment": "ETF - I",
-      "interest": 0,
-      "commission": -0.42
-    },
-    {
-      "openTime": "12/14/2026 01:29",
-      "closeTime": "12/14/2026 01:29",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.08"
-      },
-      "openPrice": 3740.57,
-      "closePrice": 3737.53,
-      "tp": 0,
-      "sl": 3737.55,
-      "pips": -304,
-      "profit": -24.88,
-      "comment": "TOL LANGIT ETF - V.2[sl 3737.55]",
-      "interest": 0,
-      "commission": -0.56
-    },
-    {
-      "openTime": "12/11/2026 16:45",
-      "closeTime": "12/11/2026 18:17",
-      "symbol": "AUDCAD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.05"
-      },
-      "openPrice": 0.93684,
-      "closePrice": 0.93784,
-      "tp": 0,
-      "sl": 0,
-      "pips": 10,
-      "profit": 3.12,
-      "comment": "ETF - I",
-      "interest": 0,
-      "commission": -0.36
-    },
-    {
-      "openTime": "12/11/2026 16:05",
-      "closeTime": "12/11/2026 16:14",
-      "symbol": "AUDCAD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.05"
-      },
-      "openPrice": 0.93652,
-      "closePrice": 0.93754,
-      "tp": 0,
-      "sl": 0,
-      "pips": 10.2,
-      "profit": 3.19,
-      "comment": "ETF - I",
-      "interest": 0,
-      "commission": -0.36
-    },
-    {
-      "openTime": "12/11/2026 14:40",
-      "closeTime": "12/11/2026 15:18",
-      "symbol": "AUDCAD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.06"
-      },
-      "openPrice": 0.93687,
-      "closePrice": 0.93786,
-      "tp": 0,
-      "sl": 0,
-      "pips": 9.9,
-      "profit": 3.72,
-      "comment": "ETF - I",
-      "interest": 0,
-      "commission": -0.42
-    },
-    {
-      "openTime": "12/10/2026 22:15",
-      "closeTime": "12/11/2026 13:15",
-      "symbol": "AUDCAD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.06"
-      },
-      "openPrice": 0.93679,
-      "closePrice": 0.93779,
-      "tp": 0,
-      "sl": 0,
-      "pips": 10,
-      "profit": 3.92,
-      "comment": "ETF - I",
-      "interest": 0.16,
-      "commission": -0.42
-    },
-    {
-      "openTime": "12/11/2026 12:19",
-      "closeTime": "12/11/2026 12:44",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.01"
-      },
-      "openPrice": 3722.38,
-      "closePrice": 3728.47,
-      "tp": 0,
-      "sl": 0,
-      "pips": 609,
-      "profit": 6.01,
-      "comment": "ETF-II[T5/S09]",
-      "interest": 0,
-      "commission": -0.08
-    },
-    {
-      "openTime": "12/11/2026 12:12",
-      "closeTime": "12/11/2026 12:44",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.01"
-      },
-      "openPrice": 3729.79,
-      "closePrice": 3728.47,
-      "tp": 0,
-      "sl": 0,
-      "pips": -132,
-      "profit": -1.4,
-      "comment": "ETF-II[T5/S09]",
-      "interest": 0,
-      "commission": -0.08
-    },
-    {
-      "openTime": "12/11/2026 12:00",
-      "closeTime": "12/11/2026 12:04",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.01"
-      },
-      "openPrice": 3729.86,
-      "closePrice": 3732.53,
-      "tp": 0,
-      "sl": 0,
-      "pips": 267,
-      "profit": 2.59,
-      "comment": "ETF-II[T5/S09]",
-      "interest": 0,
-      "commission": -0.08
-    },
-    {
-      "openTime": "12/11/2026 11:29",
-      "closeTime": "12/11/2026 11:49",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.01"
-      },
-      "openPrice": 3726.09,
-      "closePrice": 3731.49,
-      "tp": 0,
-      "sl": 0,
-      "pips": 540,
-      "profit": 5.32,
-      "comment": "ETF-II[T5/S09]",
-      "interest": 0,
-      "commission": -0.08
-    },
-    {
-      "openTime": "12/11/2026 11:24",
-      "closeTime": "12/11/2026 11:49",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.01"
-      },
-      "openPrice": 3732.31,
-      "closePrice": 3731.57,
-      "tp": 0,
-      "sl": 0,
-      "pips": -74,
-      "profit": -0.82,
-      "comment": "ETF-II[T5/S09]",
-      "interest": 0,
-      "commission": -0.08
-    },
-    {
-      "openTime": "12/11/2026 11:12",
-      "closeTime": "12/11/2026 11:13",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.01"
-      },
-      "openPrice": 3724.29,
-      "closePrice": 3726.38,
-      "tp": 0,
-      "sl": 0,
-      "pips": 209,
-      "profit": 2.01,
-      "comment": "ETF-II[T5/S09]",
-      "interest": 0,
-      "commission": -0.08
-    },
-    {
-      "openTime": "12/11/2026 11:00",
-      "closeTime": "12/11/2026 11:03",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.01"
-      },
-      "openPrice": 3712.83,
-      "closePrice": 3719.18,
-      "tp": 0,
-      "sl": 0,
-      "pips": 635,
-      "profit": 6.27,
-      "comment": "ETF-II[T5/S09]",
-      "interest": 0,
-      "commission": -0.08
     }
   ],
   "dailyGain": [
@@ -2000,8 +1966,13 @@
     ],
     [
       "12/16/2026",
-      -99.4,
-      -7.28
+      -99.39,
+      5.79
+    ],
+    [
+      "12/17/2026",
+      -99.38,
+      7.29
     ]
   ]
 }
