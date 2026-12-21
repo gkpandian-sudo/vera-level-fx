@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-19T23:57:50Z",
+  "fetchedAt": "2026-12-21T00:36:00Z",
   "account": {
     "id": 12044019,
     "name": "Vera Level",
     "accountId": 7916030,
     "gain": -99.35,
     "absGain": -57.56,
-    "daily": -1.65,
+    "daily": -1.64,
     "monthly": -39.42,
     "withdrawals": 1765,
     "deposits": 6201.08,
@@ -17,7 +17,7 @@
     "equity": 402.59,
     "equityPercent": 46.53,
     "demo": false,
-    "lastUpdateDate": "12/19/2026 13:11",
+    "lastUpdateDate": "12/20/2026 20:12",
     "creationDate": "05/16/2026 13:58",
     "firstTradeDate": "02/20/2026 00:00",
     "tracking": 0,
