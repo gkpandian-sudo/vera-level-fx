@@ -1,31 +1,31 @@
 {
-  "fetchedAt": "2026-12-24T01:41:23Z",
+  "fetchedAt": "2026-12-25T01:32:33Z",
   "account": {
     "id": 12044019,
     "name": "Vera Level",
     "accountId": 7916030,
     "gain": -99.35,
     "absGain": -57.45,
-    "daily": -1.63,
-    "monthly": -38.87,
+    "daily": -1.62,
+    "monthly": -38.86,
     "withdrawals": 1765,
     "deposits": 6201.08,
-    "interest": -308.26,
-    "profit": -3560.7,
-    "balance": 871.78,
+    "interest": -309.83,
+    "profit": -3560.33,
+    "balance": 872.19,
     "drawdown": 99.89,
-    "equity": 449.99,
-    "equityPercent": 51.62,
+    "equity": 475.39,
+    "equityPercent": 54.51,
     "demo": false,
-    "lastUpdateDate": "12/23/2026 22:30",
+    "lastUpdateDate": "12/25/2026 00:20",
     "creationDate": "05/16/2026 13:58",
     "firstTradeDate": "02/20/2026 00:00",
     "tracking": 0,
     "views": 0,
-    "commission": -487.36,
+    "commission": -487.52,
     "currency": "USD",
-    "profitFactor": 0.78,
-    "pips": 37704.8,
+    "profitFactor": 0.79,
+    "pips": 37914.8,
     "portfolio": "",
     "invitationUrl": "",
     "server": {
@@ -33,8 +33,8 @@
     },
     "trades": 968,
     "winRate": 90.0,
-    "todayDaily": 0.02,
-    "todayProfit": 32.15
+    "todayDaily": 0.0,
+    "todayProfit": 0.37
   },
   "openTrades": [
     {
@@ -49,9 +49,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -26.26,
-      "pips": -377.2,
-      "swap": 1.21,
+      "profit": -25.53,
+      "pips": -366.2,
+      "swap": 1.24,
       "magic": "74638"
     },
     {
@@ -66,9 +66,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -49.61,
-      "pips": -356.3,
-      "swap": 2.27,
+      "profit": -48.15,
+      "pips": -345.3,
+      "swap": 2.32,
       "magic": "74638"
     },
     {
@@ -83,9 +83,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -46.11,
-      "pips": -331.2,
-      "swap": 2.27,
+      "profit": -44.65,
+      "pips": -320.2,
+      "swap": 2.32,
       "magic": "74638"
     },
     {
@@ -100,9 +100,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -62.91,
-      "pips": -301.2,
-      "swap": 3.32,
+      "profit": -60.7,
+      "pips": -290.2,
+      "swap": 3.4,
       "magic": "74638"
     },
     {
@@ -117,9 +117,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -74.13,
-      "pips": -266.2,
-      "swap": 3.81,
+      "profit": -71.17,
+      "pips": -255.2,
+      "swap": 3.91,
       "magic": "74638"
     },
     {
@@ -134,9 +134,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -77.59,
-      "pips": -222.9,
-      "swap": 4.79,
+      "profit": -73.87,
+      "pips": -211.9,
+      "swap": 4.92,
       "magic": "74638"
     },
     {
@@ -151,9 +151,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -60.22,
-      "pips": -173,
-      "swap": 4.34,
+      "profit": -56.47,
+      "pips": -162,
+      "swap": 4.47,
       "magic": "74638"
     },
     {
@@ -168,9 +168,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -38.43,
-      "pips": -110.4,
-      "swap": 2.67,
+      "profit": -34.65,
+      "pips": -99.4,
+      "swap": 2.8,
       "magic": "74638"
     },
     {
@@ -185,13 +185,35 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -12.5,
-      "pips": -35.9,
-      "swap": 1.56,
+      "profit": -8.68,
+      "pips": -24.9,
+      "swap": 1.69,
       "magic": "74638"
+    }
+  ],
+  "history": [
+    {
+      "openTime": "12/24/2026 01:02",
+      "closeTime": "12/24/2026 01:07",
+      "symbol": "XAUUSD",
+      "action": "Buy",
+      "sizing": {
+        "type": "lots",
+        "value": "0.01"
+      },
+      "openPrice": 3622.45,
+      "closePrice": 3624.42,
+      "tp": 0,
+      "sl": 0,
+      "pips": 197,
+      "profit": 1.89,
+      "comment": "ETF-II[T1/S01]",
+      "interest": 0,
+      "commission": -0.08
     },
     {
       "openTime": "12/23/2026 23:54",
+      "closeTime": "12/24/2026 01:07",
       "symbol": "XAUUSD",
       "action": "Buy",
       "sizing": {
@@ -199,16 +221,15 @@
         "value": "0.01"
       },
       "openPrice": 3624.29,
+      "closePrice": 3624.42,
       "tp": 0,
       "sl": 0,
+      "pips": 13,
+      "profit": -1.52,
       "comment": "ETF-II[T1/S01]",
-      "profit": 1.3,
-      "pips": 0,
-      "swap": -1.57,
-      "magic": "1234"
-    }
-  ],
-  "history": [
+      "interest": -1.57,
+      "commission": -0.08
+    },
     {
       "openTime": "12/23/2026 23:48",
       "closeTime": "12/23/2026 23:51",
@@ -929,44 +950,6 @@
       "profit": 0.81,
       "comment": "ETF-II[T1/S01]",
       "interest": -1.58,
-      "commission": -0.08
-    },
-    {
-      "openTime": "12/16/2026 23:42",
-      "closeTime": "12/17/2026 01:02",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.01"
-      },
-      "openPrice": 3659.35,
-      "closePrice": 3660,
-      "tp": 0,
-      "sl": 0,
-      "pips": 65,
-      "profit": -1.01,
-      "comment": "ETF-II[T1/S01]",
-      "interest": -1.58,
-      "commission": -0.08
-    },
-    {
-      "openTime": "12/16/2026 23:30",
-      "closeTime": "12/16/2026 23:37",
-      "symbol": "XAUUSD",
-      "action": "Buy",
-      "sizing": {
-        "type": "lots",
-        "value": "0.01"
-      },
-      "openPrice": 3660.15,
-      "closePrice": 3660.6,
-      "tp": 0,
-      "sl": 0,
-      "pips": 45,
-      "profit": 0.37,
-      "comment": "ETF-II[T1/S01]",
-      "interest": 0,
       "commission": -0.08
     }
   ],
@@ -2005,6 +1988,11 @@
       "12/23/2026",
       -99.35,
       32.15
+    ],
+    [
+      "12/24/2026",
+      -99.35,
+      0.37
     ]
   ]
 }
