@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-26T01:29:34Z",
+  "fetchedAt": "2026-12-27T00:59:41Z",
   "account": {
     "id": 12044019,
     "name": "Vera Level",
     "accountId": 7916030,
     "gain": -99.35,
     "absGain": -57.45,
-    "daily": -1.62,
+    "daily": -1.61,
     "monthly": -38.86,
     "withdrawals": 1765,
     "deposits": 6201.08,
@@ -14,10 +14,10 @@
     "profit": -3560.33,
     "balance": 872.19,
     "drawdown": 99.89,
-    "equity": 475.39,
-    "equityPercent": 54.51,
+    "equity": 476.24,
+    "equityPercent": 54.6,
     "demo": false,
-    "lastUpdateDate": "12/25/2026 21:31",
+    "lastUpdateDate": "12/27/2026 00:19",
     "creationDate": "05/16/2026 13:58",
     "firstTradeDate": "02/20/2026 00:00",
     "tracking": 0,
@@ -51,7 +51,7 @@
       "comment": "ETF - I",
       "profit": -25.53,
       "pips": -366.2,
-      "swap": 1.24,
+      "swap": 1.27,
       "magic": "74638"
     },
     {
@@ -68,7 +68,7 @@
       "comment": "ETF - I",
       "profit": -48.15,
       "pips": -345.3,
-      "swap": 2.32,
+      "swap": 2.37,
       "magic": "74638"
     },
     {
@@ -85,7 +85,7 @@
       "comment": "ETF - I",
       "profit": -44.65,
       "pips": -320.2,
-      "swap": 2.32,
+      "swap": 2.37,
       "magic": "74638"
     },
     {
@@ -100,9 +100,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -60.7,
+      "profit": -60.69,
       "pips": -290.2,
-      "swap": 3.4,
+      "swap": 3.48,
       "magic": "74638"
     },
     {
@@ -119,7 +119,7 @@
       "comment": "ETF - I",
       "profit": -71.17,
       "pips": -255.2,
-      "swap": 3.91,
+      "swap": 4.01,
       "magic": "74638"
     },
     {
@@ -134,9 +134,9 @@
       "tp": 0,
       "sl": 0,
       "comment": "ETF - I",
-      "profit": -73.87,
+      "profit": -73.86,
       "pips": -211.9,
-      "swap": 4.92,
+      "swap": 5.05,
       "magic": "74638"
     },
     {
@@ -153,7 +153,7 @@
       "comment": "ETF - I",
       "profit": -56.47,
       "pips": -162,
-      "swap": 4.47,
+      "swap": 4.6,
       "magic": "74638"
     },
     {
@@ -170,7 +170,7 @@
       "comment": "ETF - I",
       "profit": -34.65,
       "pips": -99.4,
-      "swap": 2.8,
+      "swap": 2.93,
       "magic": "74638"
     },
     {
@@ -187,7 +187,7 @@
       "comment": "ETF - I",
       "profit": -8.68,
       "pips": -24.9,
-      "swap": 1.69,
+      "swap": 1.82,
       "magic": "74638"
     }
   ],
