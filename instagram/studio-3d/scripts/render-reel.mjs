@@ -16,6 +16,7 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bundle } from '@remotion/bundler';
@@ -77,7 +78,7 @@ function parseArgs(argv) {
     stillOnly: false,
     gl: null,
     frame: null,
-    concurrency: 2,
+    concurrency: null,
     browser: null,
     help: false,
   };
@@ -124,6 +125,23 @@ function resolveGl(cliGl) {
     return candidate;
   }
   return process.platform === 'darwin' ? 'angle' : 'swangle';
+}
+
+function resolveConcurrency(cliConcurrency) {
+  if (typeof cliConcurrency === 'number' && cliConcurrency > 0) {
+    return cliConcurrency;
+  }
+  const envRaw = (process.env.REMOTION_CONCURRENCY ?? '').trim();
+  if (envRaw) {
+    const parsed = Number.parseInt(envRaw, 10);
+    if (!Number.isNaN(parsed) && parsed > 0) {
+      return parsed;
+    }
+  }
+  if (process.platform === 'linux') {
+    return Math.min(3, Math.max(2, os.cpus().length));
+  }
+  return undefined;
 }
 
 function resolveBrowserExecutable(cliBrowser) {
@@ -201,6 +219,7 @@ async function main() {
   }
 
   const gl = resolveGl(args.gl);
+  const concurrency = resolveConcurrency(args.concurrency);
   const browserExecutable = resolveBrowserExecutable(args.browser);
   const inputProps = loadInputProps(args.props, args.type);
   const entryPoint = path.join(STUDIO_ROOT, 'src', 'index.ts');
@@ -210,7 +229,7 @@ async function main() {
   }
 
   console.log(
-    `[studio-3d] Bundling ${entryPoint} (type=${args.type}, gl=${gl}, browser=${browserExecutable ?? 'remotion-managed'})`
+    `[studio-3d] Bundling ${entryPoint} (type=${args.type}, gl=${gl}, concurrency=${concurrency ?? 'auto'}, browser=${browserExecutable ?? 'remotion-managed'})`
   );
 
   const serveUrl = await bundle({
@@ -239,11 +258,13 @@ async function main() {
       `[studio-3d] Rendering video ${reelId} (${reelComposition.width}x${reelComposition.height}, ${reelComposition.durationInFrames} frames @ ${reelComposition.fps}fps) -> ${outAbs}`
     );
 
-    let lastLoggedPct = -10;
+    const renderStartMs = Date.now();
+    let lastLoggedPct = 0;
     await renderMedia({
       composition: reelComposition,
       serveUrl,
       codec: 'h264',
+      x264Preset: 'veryfast',
       pixelFormat: 'yuv420p',
       imageFormat: 'jpeg',
       jpegQuality: 92,
@@ -251,13 +272,14 @@ async function main() {
       inputProps,
       chromiumOptions,
       browserExecutable,
-      concurrency: args.concurrency,
+      concurrency,
       muted: true,
       onProgress: ({ progress }) => {
         const pct = Math.floor(progress * 100);
-        if (pct >= lastLoggedPct + 20 || pct === 100) {
+        if (pct >= lastLoggedPct + 10 || (pct === 100 && lastLoggedPct < 100)) {
           lastLoggedPct = pct;
-          console.log(`[studio-3d] Video progress: ${pct}%`);
+          const elapsedSec = ((Date.now() - renderStartMs) / 1000).toFixed(1);
+          console.log(`[studio-3d] Video progress: ${pct}% (${elapsedSec}s)`);
         }
       },
     });

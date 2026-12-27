@@ -149,11 +149,10 @@ export const WinRateGyro3D: React.FC<WinRateGyro3DProps> = ({
       {/* Recessed obsidian dial disc backing (keeps foreground HUD numerals razor-legible) */}
       <mesh position={[0, 0, -0.14]}>
         <cylinderGeometry args={[radius * 0.78, radius * 0.78, 0.06, 64]} />
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           color={COLORS.obsidianVault}
           metalness={0.5}
           roughness={0.28}
-          clearcoat={0.9}
           transparent
           opacity={0.78}
         />
@@ -162,11 +161,10 @@ export const WinRateGyro3D: React.FC<WinRateGyro3DProps> = ({
       {/* Outer coaxial machined titanium bezel ring */}
       <mesh>
         <torusGeometry args={[radius * 1.08, 0.042, 18, 96]} />
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           color={COLORS.brushedTitanium}
           metalness={0.92}
           roughness={0.2}
-          clearcoat={0.7}
           emissive={COLORS.sovereignNavy}
           emissiveIntensity={0.3}
         />
@@ -217,14 +215,12 @@ export const WinRateGyro3D: React.FC<WinRateGyro3DProps> = ({
 
       {/* Progressive glowing Jade/Gold 3D sweep arc */}
       <mesh geometry={arcTubeGeo} position={[0, 0, 0.04]}>
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           color={palette.hex}
           emissive={palette.hex}
           emissiveIntensity={1.05}
           metalness={0.35}
           roughness={0.14}
-          clearcoat={1.0}
-          clearcoatRoughness={0.08}
         />
       </mesh>
 

@@ -123,9 +123,11 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           POST_TYPE:         ${{ steps.post_type.outputs.type }}
           POST_LANG:         ${{ github.event.inputs.post_lang || 'en' }}
-          REEL_ENGINE:       ${{ github.event.inputs.reel_engine || '3d' }}
-          REMOTION_GL:       'swangle'
-          RECOVERY_START:    ${{ secrets.RECOVERY_START }}
+          REEL_ENGINE:          ${{ github.event.inputs.reel_engine || '3d' }}
+          REMOTION_GL:          'swangle'
+          REMOTION_CONCURRENCY: '3'
+          REEL_3D_TIMEOUT_S:    '1200'
+          RECOVERY_START:       ${{ secrets.RECOVERY_START }}
           BRAND_IB_URL:      ${{ secrets.BRAND_IB_URL }}
         run: python instagram/run_reel.py
 

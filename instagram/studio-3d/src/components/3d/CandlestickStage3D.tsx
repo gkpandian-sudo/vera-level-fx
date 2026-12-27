@@ -224,14 +224,12 @@ export const CandlestickStage3D: React.FC<CandlestickStage3DProps> = ({
             {/* Extruded 3D glossy glass/metal candle body */}
             <mesh position={[0, bodyCenterY, 0]}>
               <boxGeometry args={[bodyWidth, bodyHeight, bodyDepth]} />
-              <meshPhysicalMaterial
+              <meshStandardMaterial
                 color={bodyColor}
                 emissive={bodyColor}
                 emissiveIntensity={0.48}
                 metalness={0.28}
                 roughness={0.16}
-                clearcoat={1.0}
-                clearcoatRoughness={0.08}
                 transparent
                 opacity={0.92}
               />
@@ -285,13 +283,12 @@ export const CandlestickStage3D: React.FC<CandlestickStage3DProps> = ({
               {/* Bullion Gold EXIT Octahedron */}
               <mesh rotation={[0.2, spinY, 0.15]}>
                 <octahedronGeometry args={[0.12, 0]} />
-                <meshPhysicalMaterial
+                <meshStandardMaterial
                   color={COLORS.bullionGold}
                   emissive={COLORS.bullionGold}
                   emissiveIntensity={0.95}
                   metalness={0.92}
                   roughness={0.12}
-                  clearcoat={1}
                 />
               </mesh>
               {/* Precision halo collar */}
@@ -327,13 +324,12 @@ export const CandlestickStage3D: React.FC<CandlestickStage3DProps> = ({
             {/* 4-sided 3D Pyramid (ConeGeometry with radialSegments=4) */}
             <mesh rotation={[isSell ? Math.PI : 0, spinY, 0]}>
               <coneGeometry args={[0.11, 0.2, 4]} />
-              <meshPhysicalMaterial
+              <meshStandardMaterial
                 color={accent}
                 emissive={accent}
                 emissiveIntensity={0.95}
                 metalness={0.5}
                 roughness={0.16}
-                clearcoat={1}
               />
             </mesh>
           </group>
@@ -356,13 +352,12 @@ export const CandlestickStage3D: React.FC<CandlestickStage3DProps> = ({
         <group scale={[plinthEnter, 1, 1]}>
           <mesh position={[0, plinthY, 0.08]}>
             <boxGeometry args={[width + 0.18, 0.042, 0.66]} />
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               color="#0F2A50"
               emissive="#091C38"
               emissiveIntensity={0.45}
               metalness={0.62}
               roughness={0.18}
-              clearcoat={0.9}
               transparent
               opacity={0.56}
             />

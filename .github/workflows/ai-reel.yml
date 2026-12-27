@@ -105,6 +105,8 @@ jobs:
           POST_LANG:             ${{ steps.reel.outputs.lang }}
           REEL_ENGINE:           ${{ github.event.inputs.reel_engine || vars.REEL_ENGINE || '3d' }}
           REMOTION_GL:           'swangle'
+          REMOTION_CONCURRENCY:  '3'
+          REEL_3D_TIMEOUT_S:     '1200'
           IG_USER_ID:            ${{ secrets.IG_USER_ID }}
           META_ACCESS_TOKEN:     ${{ secrets.META_ACCESS_TOKEN }}
           GEMINI_API_KEY:        ${{ secrets.GEMINI_API_KEY }}

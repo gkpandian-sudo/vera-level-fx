@@ -90,10 +90,8 @@ export const BrandChrome: React.FC<BrandChromeProps> = ({
             gap: 12,
             padding: '10px 16px',
             borderRadius: 10,
-            backgroundColor: rgba('obsidianVault', 0.66),
+            backgroundColor: rgba('obsidianVault', 0.72),
             border: `1px solid ${rgba('brushedTitanium', 0.14)}`,
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
           }}
         >
           {showLivePulse && (
@@ -174,10 +172,8 @@ export const BrandChrome: React.FC<BrandChromeProps> = ({
               gap: 9,
               padding: '10px 15px',
               borderRadius: 10,
-              backgroundColor: rgba('sovereignNavy', 0.72),
+              backgroundColor: rgba('sovereignNavy', 0.78),
               border: `1px solid ${rgba('verifiedJade', 0.34)}`,
-              backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)',
             }}
           >
             <svg

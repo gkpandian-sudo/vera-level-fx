@@ -14,6 +14,7 @@ Responsibilities:
 """
 from __future__ import annotations
 
+import collections
 import json
 import logging
 import math
@@ -22,17 +23,20 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger(__name__)
 
-ROOT             = Path(__file__).resolve().parent.parent.parent
-INSTAGRAM_DIR    = ROOT / 'instagram'
-STUDIO_3D_DIR    = INSTAGRAM_DIR / 'studio-3d'
-RENDER_SCRIPT    = STUDIO_3D_DIR / 'scripts' / 'render-reel.mjs'
-NODE_MODULES_DIR = STUDIO_3D_DIR / 'node_modules'
+ROOT                     = Path(__file__).resolve().parent.parent.parent
+INSTAGRAM_DIR            = ROOT / 'instagram'
+STUDIO_3D_DIR            = INSTAGRAM_DIR / 'studio-3d'
+RENDER_SCRIPT            = STUDIO_3D_DIR / 'scripts' / 'render-reel.mjs'
+NODE_MODULES_DIR         = STUDIO_3D_DIR / 'node_modules'
+DEFAULT_RENDER_TIMEOUT_S = 1200
+DEFAULT_STILL_TIMEOUT_S  = 300
 
 VALID_REEL_TYPES = frozenset({
     'daily',
@@ -620,6 +624,53 @@ def _mux_audio_into_video(video_path: Path, audio_path: Path) -> None:
         logger.warning('Skipping audio mux (%s); keeping silent 3D video', exc)
 
 
+def _resolve_timeout_s(timeout_s: int | None, default: int = DEFAULT_RENDER_TIMEOUT_S) -> int:
+    """Resolve render timeout: explicit arg > REEL_3D_TIMEOUT_S env var > default."""
+    if timeout_s is not None:
+        return int(timeout_s)
+    raw = os.environ.get('REEL_3D_TIMEOUT_S', '').strip()
+    if raw:
+        try:
+            val = int(raw)
+            if val > 0:
+                return val
+        except ValueError:
+            pass
+    return default
+
+
+def _run_renderer_streaming(cmd: list[str], cwd: Path, timeout_s: int) -> tuple[int, str]:
+    """Run render-reel.mjs streaming combined stdout/stderr live while buffering tail lines."""
+    proc = subprocess.Popen(
+        cmd,
+        cwd=str(cwd),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+    )
+    tail: collections.deque[str] = collections.deque(maxlen=40)
+
+    def _drain() -> None:
+        if proc.stdout is None:
+            return
+        for line in proc.stdout:
+            tail.append(line)
+            sys.stdout.write(line)
+            sys.stdout.flush()
+
+    reader = threading.Thread(target=_drain, daemon=True)
+    reader.start()
+    try:
+        returncode = proc.wait(timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        reader.join(timeout=5)
+        raise
+    reader.join(timeout=5)
+    return returncode, ''.join(tail).strip()
+
+
 def render_3d_reel(
     post_type: str,
     data: dict[str, Any],
@@ -635,10 +686,12 @@ def render_3d_reel(
     lang: str = 'en',
     audio_path: str | Path | None = None,
     gl: str | None = None,
-    timeout_s: int = 600,
+    timeout_s: int | None = None,
 ) -> tuple[Path, Path]:
     """Render a real 3D MP4 reel and matching 1080x1920 3D thumbnail via Remotion.
 
+    Streams `render-reel.mjs` progress live to stdout and defaults to a 1200s (20 min)
+    timeout configurable via `REEL_3D_TIMEOUT_S`.
     Returns `(out_path, thumb_path)`.
     """
     node_bin = _find_node_binary()
@@ -652,6 +705,7 @@ def render_3d_reel(
     thumb_p = Path(thumb_path).resolve()
     out_p.parent.mkdir(parents=True, exist_ok=True)
     thumb_p.parent.mkdir(parents=True, exist_ok=True)
+    effective_timeout = _resolve_timeout_s(timeout_s, DEFAULT_RENDER_TIMEOUT_S)
 
     payload = build_reel_payload(
         post_type=post_type,
@@ -685,18 +739,14 @@ def render_3d_reel(
         if resolved_gl:
             cmd.extend(['--gl', resolved_gl])
 
-        logger.info('Invoking 3D studio renderer: %s', ' '.join(cmd))
-        proc = subprocess.run(
-            cmd,
-            cwd=str(STUDIO_3D_DIR),
-            capture_output=True,
-            text=True,
-            timeout=timeout_s,
+        logger.info('Invoking 3D studio renderer (timeout=%ds): %s', effective_timeout, ' '.join(cmd))
+        returncode, output_tail = _run_renderer_streaming(
+            cmd, cwd=STUDIO_3D_DIR, timeout_s=effective_timeout
         )
-        if proc.returncode != 0:
-            err_tail = (proc.stderr or proc.stdout or '').strip()[-800:]
+        if returncode != 0:
+            err_tail = output_tail[-800:]
             raise RuntimeError(
-                f'render-reel.mjs failed (exit {proc.returncode}) for type={post_type}: {err_tail}'
+                f'render-reel.mjs failed (exit {returncode}) for type={post_type}: {err_tail}'
             )
 
         if not out_p.is_file() or out_p.stat().st_size == 0:
@@ -726,7 +776,7 @@ def render_3d_still(
     ohlc: Any = None,
     lang: str = 'en',
     gl: str | None = None,
-    timeout_s: int = 300,
+    timeout_s: int | None = None,
 ) -> Path:
     """Render ONLY a 1080x1920 3D JPEG still via `render-reel.mjs --still-only`."""
     node_bin = _find_node_binary()
@@ -738,6 +788,7 @@ def render_3d_still(
 
     thumb_p = Path(thumb_path).resolve()
     thumb_p.parent.mkdir(parents=True, exist_ok=True)
+    effective_timeout = _resolve_timeout_s(timeout_s, DEFAULT_STILL_TIMEOUT_S)
 
     payload = build_reel_payload(
         post_type=post_type,
@@ -771,17 +822,13 @@ def render_3d_still(
         if resolved_gl:
             cmd.extend(['--gl', resolved_gl])
 
-        proc = subprocess.run(
-            cmd,
-            cwd=str(STUDIO_3D_DIR),
-            capture_output=True,
-            text=True,
-            timeout=timeout_s,
+        returncode, output_tail = _run_renderer_streaming(
+            cmd, cwd=STUDIO_3D_DIR, timeout_s=effective_timeout
         )
-        if proc.returncode != 0:
-            err_tail = (proc.stderr or proc.stdout or '').strip()[-800:]
+        if returncode != 0:
+            err_tail = output_tail[-800:]
             raise RuntimeError(
-                f'render-reel.mjs --still-only failed (exit {proc.returncode}): {err_tail}'
+                f'render-reel.mjs --still-only failed (exit {returncode}): {err_tail}'
             )
         if not thumb_p.is_file() or thumb_p.stat().st_size == 0:
             raise RuntimeError(f'3D renderer did not produce still file: {thumb_p}')

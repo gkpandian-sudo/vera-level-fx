@@ -242,14 +242,12 @@ export const EquityRibbon3D: React.FC<EquityRibbon3DProps> = ({
 
       {/* Main 3D sculpted equity tube */}
       <mesh geometry={tubeGeo}>
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           color={palette.hex}
           emissive={palette.hex}
           emissiveIntensity={0.85}
           metalness={0.35}
           roughness={0.18}
-          clearcoat={1}
-          clearcoatRoughness={0.08}
         />
       </mesh>
 
@@ -300,13 +298,12 @@ export const EquityRibbon3D: React.FC<EquityRibbon3DProps> = ({
           {/* Translucent sovereign-navy datum rail */}
           <mesh position={[0, baseY - 0.04, 0.12]}>
             <boxGeometry args={[width + 0.18, 0.042, 0.62]} />
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               color="#0F2A50"
               emissive="#091C38"
               emissiveIntensity={0.45}
               metalness={0.62}
               roughness={0.18}
-              clearcoat={0.9}
               transparent
               opacity={0.56}
             />

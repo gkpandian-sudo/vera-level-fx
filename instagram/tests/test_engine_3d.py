@@ -290,11 +290,23 @@ def test_build_reel_payload_invalid_type_raises():
         assert 'nonexistent' in str(exc)
 
 
+def _make_fake_popen(on_spawn):
+    """Build a Popen mock that streams lines from stdout and honors wait(timeout=...)."""
+    def _factory(cmd, **kwargs):
+        lines, returncode = on_spawn(cmd, **kwargs)
+        proc = MagicMock()
+        proc.stdout = iter(lines)
+        proc.wait.return_value = returncode
+        return proc
+    return _factory
+
+
 def test_render_3d_reel_invokes_node_and_returns_paths():
     captured_cmd = []
     captured_props_path = []
+    captured_timeout = []
 
-    def fake_run(cmd, **kwargs):
+    def fake_spawn(cmd, **kwargs):
         captured_cmd.extend(cmd)
         props_idx = cmd.index('--props') + 1
         out_idx = cmd.index('--out') + 1
@@ -309,14 +321,26 @@ def test_render_3d_reel_invokes_node_and_returns_paths():
 
         Path(cmd[out_idx]).write_bytes(b'\x00\x00\x00\x20ftypisom-3d-reel')
         Path(cmd[thumb_idx]).write_bytes(b'\xff\xd8\xff\xe0-fake-jpeg')
-        return MagicMock(returncode=0, stdout='ok', stderr='')
+        return ['[studio-3d] Video progress: 50% (10.0s)\n', '[studio-3d] Video progress: 100% (20.0s)\n'], 0
+
+    def fake_popen(cmd, **kwargs):
+        lines, rc = fake_spawn(cmd, **kwargs)
+        proc = MagicMock()
+        proc.stdout = iter(lines)
+        def _wait(timeout=None):
+            captured_timeout.append(timeout)
+            return rc
+        proc.wait.side_effect = _wait
+        return proc
 
     with tempfile.TemporaryDirectory() as tmp:
         out_mp4 = Path(tmp) / 'daily.mp4'
         out_jpg = Path(tmp) / 'daily-thumb.jpg'
-        with patch.object(engine_3d, 'is_3d_engine_available', return_value=True), \
+        with patch.dict(os.environ, {}, clear=False), \
+             patch.object(engine_3d, 'is_3d_engine_available', return_value=True), \
              patch.object(engine_3d, '_find_node_binary', return_value='/usr/local/bin/node'), \
-             patch('reels.engine_3d.subprocess.run', side_effect=fake_run):
+             patch('reels.engine_3d.subprocess.Popen', side_effect=fake_popen):
+            os.environ.pop('REEL_3D_TIMEOUT_S', None)
             vid, thumb = engine_3d.render_3d_reel(
                 'daily', SAMPLE_SNAPSHOT, out_mp4, out_jpg, gl='swangle'
             )
@@ -326,20 +350,46 @@ def test_render_3d_reel_invokes_node_and_returns_paths():
         assert vid.is_file() and thumb.is_file()
         assert '--type' in captured_cmd and 'daily' in captured_cmd
         assert '--gl' in captured_cmd and 'swangle' in captured_cmd
+        assert captured_timeout == [1200]
         # Temp props JSON must be deleted after render
         assert not captured_props_path[0].exists()
+
+
+def test_render_3d_reel_respects_timeout_env_override():
+    seen_timeout = []
+
+    def fake_popen(cmd, **kwargs):
+        out_idx = cmd.index('--out') + 1
+        thumb_idx = cmd.index('--thumb') + 1
+        Path(cmd[out_idx]).write_bytes(b'mp4')
+        Path(cmd[thumb_idx]).write_bytes(b'jpg')
+        proc = MagicMock()
+        proc.stdout = iter(['[studio-3d] ok\n'])
+        def _wait(timeout=None):
+            seen_timeout.append(timeout)
+            return 0
+        proc.wait.side_effect = _wait
+        return proc
+
+    with tempfile.TemporaryDirectory() as tmp:
+        out_mp4 = Path(tmp) / 'trades.mp4'
+        out_jpg = Path(tmp) / 'trades.jpg'
+        with patch.dict(os.environ, {'REEL_3D_TIMEOUT_S': '1500'}, clear=False), \
+             patch.object(engine_3d, 'is_3d_engine_available', return_value=True), \
+             patch.object(engine_3d, '_find_node_binary', return_value='/usr/local/bin/node'), \
+             patch('reels.engine_3d.subprocess.Popen', side_effect=fake_popen):
+            engine_3d.render_3d_reel('trades', SAMPLE_SNAPSHOT, out_mp4, out_jpg)
+        assert seen_timeout == [1500]
 
 
 def test_render_3d_reel_raises_on_nonzero_exit():
     with tempfile.TemporaryDirectory() as tmp:
         out_mp4 = Path(tmp) / 'fail.mp4'
         out_jpg = Path(tmp) / 'fail.jpg'
+        fake_popen = _make_fake_popen(lambda cmd, **kw: (['WebGL context lost\n'], 1))
         with patch.object(engine_3d, 'is_3d_engine_available', return_value=True), \
              patch.object(engine_3d, '_find_node_binary', return_value='/usr/local/bin/node'), \
-             patch(
-                 'reels.engine_3d.subprocess.run',
-                 return_value=MagicMock(returncode=1, stdout='', stderr='WebGL context lost'),
-             ):
+             patch('reels.engine_3d.subprocess.Popen', side_effect=fake_popen):
             try:
                 engine_3d.render_3d_reel('trust', SAMPLE_SNAPSHOT, out_mp4, out_jpg)
                 assert False, 'Expected RuntimeError on nonzero exit'
@@ -350,17 +400,17 @@ def test_render_3d_reel_raises_on_nonzero_exit():
 def test_render_3d_still_invokes_still_only_flag():
     captured_cmd = []
 
-    def fake_run(cmd, **kwargs):
+    def fake_spawn(cmd, **kwargs):
         captured_cmd.extend(cmd)
         thumb_idx = cmd.index('--thumb') + 1
         Path(cmd[thumb_idx]).write_bytes(b'\xff\xd8\xff\xe0-still-jpg')
-        return MagicMock(returncode=0, stdout='ok', stderr='')
+        return ['[studio-3d] Still written\n'], 0
 
     with tempfile.TemporaryDirectory() as tmp:
         still = Path(tmp) / 'trust-still.jpg'
         with patch.object(engine_3d, 'is_3d_engine_available', return_value=True), \
              patch.object(engine_3d, '_find_node_binary', return_value='/usr/local/bin/node'), \
-             patch('reels.engine_3d.subprocess.run', side_effect=fake_run):
+             patch('reels.engine_3d.subprocess.Popen', side_effect=_make_fake_popen(fake_spawn)):
             out = engine_3d.render_3d_still('trust', SAMPLE_SNAPSHOT, still)
 
         assert out == still.resolve()

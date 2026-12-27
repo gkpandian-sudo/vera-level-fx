@@ -142,13 +142,10 @@ export const GlassMonolith3D: React.FC<GlassMonolith3DProps> = ({
     >
       {/* Primary beveled frosted sovereign-navy architectural glass slab */}
       <mesh geometry={slabGeometry}>
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           color="#133362"
           metalness={0.34}
           roughness={0.12}
-          clearcoat={1.0}
-          clearcoatRoughness={0.06}
-          reflectivity={0.98}
           transparent
           opacity={0.76}
           emissive="#0C254B"

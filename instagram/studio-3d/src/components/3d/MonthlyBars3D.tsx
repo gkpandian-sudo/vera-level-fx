@@ -93,13 +93,12 @@ export const MonthlyBars3D: React.FC<MonthlyBars3DProps> = ({
       <group scale={[plinthEnter, 1, 1]}>
         <mesh position={[0, plinthBottomY, 0]}>
           <boxGeometry args={[width + 0.18, 0.042, 0.72]} />
-          <meshPhysicalMaterial
+          <meshStandardMaterial
             color="#0F2A50"
             emissive="#091C38"
             emissiveIntensity={0.45}
             metalness={0.62}
             roughness={0.18}
-            clearcoat={0.9}
             transparent
             opacity={0.56}
           />
@@ -133,7 +132,7 @@ export const MonthlyBars3D: React.FC<MonthlyBars3DProps> = ({
         {isMixedPolarity && (
           <mesh position={[0, zeroY, 0]}>
             <boxGeometry args={[width + 0.12, 0.01, 0.68]} />
-            <meshPhysicalMaterial
+            <meshStandardMaterial
               color={COLORS.brushedTitanium}
               metalness={0.4}
               roughness={0.15}
@@ -178,14 +177,12 @@ export const MonthlyBars3D: React.FC<MonthlyBars3DProps> = ({
             {/* Outer beveled glass/metal monolith body */}
             <mesh position={[0, centerY, 0]}>
               <boxGeometry args={[barWidth, currentHeight, barDepth]} />
-              <meshPhysicalMaterial
+              <meshStandardMaterial
                 color={barColor}
                 emissive={barColor}
                 emissiveIntensity={0.42}
                 metalness={0.32}
                 roughness={0.14}
-                clearcoat={1.0}
-                clearcoatRoughness={0.07}
                 transparent
                 opacity={0.86}
               />

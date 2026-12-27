@@ -72,10 +72,10 @@ export const GlassPanel: React.FC<GlassPanelProps> = ({
 
   const surfaceBg =
     variant === 'deep'
-      ? 'linear-gradient(155deg, rgba(7, 26, 51, 0.88) 0%, rgba(3, 9, 20, 0.92) 100%)'
+      ? 'linear-gradient(155deg, rgba(7, 26, 51, 0.94) 0%, rgba(3, 9, 20, 0.97) 100%)'
       : variant === 'subtle'
-        ? 'linear-gradient(155deg, rgba(7, 26, 51, 0.52) 0%, rgba(3, 9, 20, 0.66) 100%)'
-        : 'linear-gradient(155deg, rgba(11, 34, 66, 0.76) 0%, rgba(3, 9, 20, 0.84) 100%)';
+        ? 'linear-gradient(155deg, rgba(7, 26, 51, 0.58) 0%, rgba(3, 9, 20, 0.72) 100%)'
+        : 'linear-gradient(155deg, rgba(11, 34, 66, 0.82) 0%, rgba(3, 9, 20, 0.90) 100%)';
 
   return (
     <div
@@ -85,8 +85,6 @@ export const GlassPanel: React.FC<GlassPanelProps> = ({
         padding,
         borderRadius,
         background: surfaceBg,
-        backdropFilter: 'blur(18px)',
-        WebkitBackdropFilter: 'blur(18px)',
         border: `1px solid ${rgba('brushedTitanium', 0.16)}`,
         boxShadow: `inset 0 1px 0 ${rgba('brushedTitanium', 0.18)}, 0 20px 44px rgba(3, 9, 20, 0.52)`,
         overflow: 'hidden',
