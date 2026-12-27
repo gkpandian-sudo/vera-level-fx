@@ -14,6 +14,10 @@ on:
         description: 'en|tamil'
         required: false
         default: 'en'
+      reel_engine:
+        description: '3d|2d'
+        required: false
+        default: '3d'
 
 concurrency:
   group: ai-reel
@@ -43,8 +47,21 @@ jobs:
           cache: pip
           cache-dependency-path: instagram/requirements.txt
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: pip install -r instagram/requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: instagram/studio-3d/package-lock.json
+
+      - name: Install 3D Studio dependencies
+        run: npm ci --prefix instagram/studio-3d
+
+      - name: Ensure Remotion headless Chromium
+        run: npx --prefix instagram/studio-3d remotion browser ensure
 
       - name: Resolve reel type and language
         id: reel
@@ -84,22 +101,27 @@ jobs:
       - name: Generate and post AI reel
         if: steps.reel.outputs.type != 'skip'
         env:
-          REEL_TYPE:         ${{ steps.reel.outputs.type }}
-          POST_LANG:         ${{ steps.reel.outputs.lang }}
-          IG_USER_ID:        ${{ secrets.IG_USER_ID }}
-          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
-          GEMINI_API_KEY:    ${{ secrets.GEMINI_API_KEY }}
-          MOTION_GRAPHICS:    '1'
-          MUAPI_API_KEY:      ${{ secrets.MUAPI_API_KEY }}
-          HF_I2V_SPACE:      ${{ vars.HF_I2V_SPACE }}
-          HUGGING_FACE_TOKEN: ${{ secrets.HUGGING_FACE_TOKEN }}
-          VOICE_EN_ID:       ${{ secrets.VOICE_EN_ID }}
-          VOICE_TAMIL_ID:    ${{ secrets.VOICE_TAMIL_ID }}
-          GITHUB_TOKEN:      ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          RECOVERY_START:    ${{ secrets.RECOVERY_START }}
-          BRAND_IB_URL:      ${{ secrets.BRAND_IB_URL }}
-          BRAND_TELEGRAM:    ${{ secrets.BRAND_TELEGRAM }}
+          REEL_TYPE:             ${{ steps.reel.outputs.type }}
+          POST_LANG:             ${{ steps.reel.outputs.lang }}
+          REEL_ENGINE:           ${{ github.event.inputs.reel_engine || vars.REEL_ENGINE || '3d' }}
+          REMOTION_GL:           'swangle'
+          IG_USER_ID:            ${{ secrets.IG_USER_ID }}
+          META_ACCESS_TOKEN:     ${{ secrets.META_ACCESS_TOKEN }}
+          GEMINI_API_KEY:        ${{ secrets.GEMINI_API_KEY }}
+          VEO_ENABLED:           ${{ vars.VEO_ENABLED || '0' }}
+          VEO_MODEL:             ${{ vars.VEO_MODEL || 'veo-3.1-fast-generate-preview' }}
+          GEMINI_DIRECTOR_MODEL: ${{ vars.GEMINI_DIRECTOR_MODEL || 'gemini-2.5-flash' }}
+          MOTION_GRAPHICS:       '1'
+          MUAPI_API_KEY:         ${{ secrets.MUAPI_API_KEY }}
+          HF_I2V_SPACE:          ${{ vars.HF_I2V_SPACE }}
+          HUGGING_FACE_TOKEN:    ${{ secrets.HUGGING_FACE_TOKEN }}
+          VOICE_EN_ID:           ${{ secrets.VOICE_EN_ID }}
+          VOICE_TAMIL_ID:        ${{ secrets.VOICE_TAMIL_ID }}
+          GITHUB_TOKEN:          ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY:     ${{ github.repository }}
+          RECOVERY_START:        ${{ secrets.RECOVERY_START }}
+          BRAND_IB_URL:          ${{ secrets.BRAND_IB_URL }}
+          BRAND_TELEGRAM:        ${{ secrets.BRAND_TELEGRAM }}
         run: python instagram/higgsfield/pipeline.py
 
       - name: Upload reel artifact

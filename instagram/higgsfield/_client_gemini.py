@@ -1,25 +1,29 @@
-# instagram/higgsfield/client.py
-"""Zero-cost drop-in for Higgsfield API. No paid API calls anywhere.
+# instagram/higgsfield/_client_gemini.py
+"""Zero-cost + 2026 3D/Veo-ready drop-in for Higgsfield API.
 
-Cinematic B-roll  → PIL branded navy card + moviepy Ken Burns (no API)
+Visual priority for `generate_cinematic_clip`:
+  1) Google Veo 3.1 (`VEO_ENABLED=1` + `GEMINI_API_KEY`) → native 9:16 video + audio
+  2) Real 3D Remotion Engine (`REEL_ENGINE=3d`, default free deterministic) → true 3D clip
+  3) PIL data cards + MoviePy Ken Burns fallback (zero API cost)
+
 Voiceover (EN)    → edge-tts en-SG-WayneNeural (Microsoft, no key, no cost)
 Voiceover (Tamil) → edge-tts ta-IN-ValluvarNeural (same)
 Tamil dub         → gemini-2.5-flash translate (free tier) → deep-translator fallback + edge-tts + git commit
 Virality gate     → gemini-2.5-flash text rubric (free tier, scores script not video); defaults 70 on error
 Soul avatar       → NotImplementedError (no free CPU-viable option)
 
-gemini-2.5-flash text model is on Google's free tier (rate-limited, never billed).
-Imagen 3 and Gemini TTS are paid models and have been intentionally removed.
-
 Public API is identical to the original Higgsfield client: same function names,
 same signatures. Only the implementations change.
 """
+from __future__ import annotations
+
 import asyncio
 import hashlib
 import io
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import time
 import wave
@@ -72,7 +76,7 @@ def register_script_text(script: str) -> None:
     _CURRENT_SCRIPT = script
 
 
-# ── Image generation → Ken Burns MP4 ─────────────────────────────────────────
+# ── Image generation → 3D Still / Ken Burns MP4 ──────────────────────────────
 def _branded_card_bytes() -> bytes:
     """Plain navy card — last-resort fallback if data card generation fails."""
     from PIL import ImageDraw
@@ -127,13 +131,35 @@ def _card_to_portrait(card_img: Image.Image) -> bytes:
 _SCENE_CARDS = ['weekly', 'trust', 'transparency']
 
 
+def _try_3d_still_bytes(scene_index: int) -> bytes | None:
+    """Attempt to render a true 1080×1920 3D still via Remotion when REEL_ENGINE=3d."""
+    if os.environ.get('REEL_ENGINE', '3d').strip().lower() != '3d':
+        return None
+    try:
+        insta_dir = str(ROOT / 'instagram')
+        if insta_dir not in sys.path:
+            sys.path.insert(0, insta_dir)
+        from reels.engine_3d import is_3d_engine_available, render_3d_still
+        if not is_3d_engine_available():
+            return None
+        snapshot_path = ROOT / 'data' / 'vera-snapshot.json'
+        snapshot = json.loads(snapshot_path.read_text())
+        card_type = _SCENE_CARDS[scene_index % len(_SCENE_CARDS)]
+        with tempfile.TemporaryDirectory() as tmp:
+            still_path = Path(tmp) / f'{card_type}-3d.jpg'
+            render_3d_still(card_type, snapshot, still_path)
+            return still_path.read_bytes()
+    except Exception as exc:
+        print(f'  [client] 3D still skipped ({exc}), using 2D data card')
+        return None
+
+
 def _make_scene_image_bytes(scene_index: int) -> bytes:
     """Render the appropriate trading data card for a Ken Burns scene.
 
     Loads vera-snapshot.json directly so no API calls are needed.
     Falls back to _branded_card_bytes() on any error.
     """
-    import sys
     snapshot_path = ROOT / 'data' / 'vera-snapshot.json'
     try:
         snapshot = json.loads(snapshot_path.read_text())
@@ -173,8 +199,11 @@ def _make_scene_image_bytes(scene_index: int) -> bytes:
 
 
 def _generate_image_bytes(prompt: str, scene_index: int | None = None) -> bytes:
-    """Return a trading data card or branded PIL card — zero API cost."""
+    """Return a 3D Remotion still (when REEL_ENGINE=3d), 2D data card, or branded PIL card."""
     if scene_index is not None:
+        still_3d = _try_3d_still_bytes(scene_index)
+        if still_3d is not None:
+            return still_3d
         return _make_scene_image_bytes(scene_index)
     print('  [client] using branded card (no scene index)')
     return _branded_card_bytes()
@@ -209,6 +238,50 @@ def _ken_burns_mp4(image_bytes: bytes, duration: float = 12.0, fps: int = 24) ->
     return tmp.name
 
 
+def _try_veo_clip(prompt: str, aspect_ratio: str) -> str | None:
+    """Priority 1: Generate native 9:16 video via Veo 3.1 when VEO_ENABLED=1 + GEMINI_API_KEY."""
+    try:
+        from higgsfield.veo_client import is_veo_enabled, generate_veo_clip
+        if not is_veo_enabled():
+            return None
+        tmp = tempfile.NamedTemporaryFile(suffix='.mp4', prefix='veo-', delete=False)
+        tmp.close()
+        out = generate_veo_clip(prompt=prompt, out_path=tmp.name, aspect_ratio=aspect_ratio)
+        return str(out)
+    except Exception as exc:
+        print(f'  [client] Veo 3.1 failed ({exc}), falling back')
+        return None
+
+
+def _try_3d_reel_clip(scene_index: int | None) -> str | None:
+    """Priority 2: Render true 3D Remotion clip when REEL_ENGINE=3d (default deterministic)."""
+    if os.environ.get('REEL_ENGINE', '3d').strip().lower() != '3d':
+        return None
+    try:
+        insta_dir = str(ROOT / 'instagram')
+        if insta_dir not in sys.path:
+            sys.path.insert(0, insta_dir)
+        from reels.engine_3d import is_3d_engine_available, render_3d_reel
+        if not is_3d_engine_available():
+            return None
+        snapshot_path = ROOT / 'data' / 'vera-snapshot.json'
+        snapshot = json.loads(snapshot_path.read_text())
+        idx = scene_index if scene_index is not None else 0
+        card_type = _SCENE_CARDS[idx % len(_SCENE_CARDS)]
+        tmp_mp4 = tempfile.NamedTemporaryFile(suffix='.mp4', prefix=f'3d-{card_type}-', delete=False)
+        tmp_mp4.close()
+        tmp_jpg = tempfile.NamedTemporaryFile(suffix='.jpg', prefix=f'3d-{card_type}-', delete=False)
+        tmp_jpg.close()
+        try:
+            mp4_out, _ = render_3d_reel(card_type, snapshot, tmp_mp4.name, tmp_jpg.name)
+            return str(mp4_out)
+        finally:
+            Path(tmp_jpg.name).unlink(missing_ok=True)
+    except Exception as exc:
+        print(f'  [client] 3D clip render failed ({exc}), falling back to Ken Burns')
+        return None
+
+
 def generate_cinematic_clip(
     *,
     prompt: str,
@@ -217,9 +290,13 @@ def generate_cinematic_clip(
     genre: str = 'drama',
     scene_index: int | None = None,
 ) -> str:
-    """Generate a Ken Burns animated clip from a trading data card. Returns local MP4 path.
+    """Generate a cinematic clip with 2026 priority routing.
 
-    scene_index selects which data card (weekly/trust/transparency).
+    Priority:
+      1) Veo 3.1 (`VEO_ENABLED=1` + `GEMINI_API_KEY`) → native 9:16 video + audio
+      2) Real 3D Remotion Engine (`REEL_ENGINE=3d`, default free deterministic)
+      3) Ken Burns animated clip from trading data card (legacy zero-cost fallback)
+
     Results are cached per prompt+duration so virality retries skip regeneration.
     """
     img_key  = hashlib.md5(f'{prompt}:{aspect_ratio}:{scene_index}'.encode()).hexdigest()
@@ -228,6 +305,19 @@ def generate_cinematic_clip(
     if clip_key in _CLIP_CACHE:
         return _CLIP_CACHE[clip_key]
 
+    # Priority 1: Google Veo 3.1 (explicitly gated by VEO_ENABLED=1 + GEMINI_API_KEY)
+    veo_path = _try_veo_clip(prompt, aspect_ratio)
+    if veo_path:
+        _CLIP_CACHE[clip_key] = veo_path
+        return veo_path
+
+    # Priority 2: Real 3D Remotion Engine
+    studio_path = _try_3d_reel_clip(scene_index)
+    if studio_path:
+        _CLIP_CACHE[clip_key] = studio_path
+        return studio_path
+
+    # Priority 3: Legacy Ken Burns fallback
     if img_key not in _IMAGE_CACHE:
         _IMAGE_CACHE[img_key] = _generate_image_bytes(prompt, scene_index=scene_index)
 

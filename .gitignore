@@ -36,3 +36,9 @@ instagram/Vibe-Workflow/
 instagram/posts/preview-*.png
 instagram/previews/
 previews/
+
+# Node / 3D Studio build artifacts (keep package-lock.json for CI npm ci)
+node_modules/
+instagram/studio-3d/out/
+instagram/studio-3d/.remotion/
+

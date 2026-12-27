@@ -22,6 +22,10 @@ on:
         description: 'Caption language (en|tamil|hindi)'
         required: false
         default: 'en'
+      reel_engine:
+        description: 'Rendering engine (3d|2d)'
+        required: false
+        default: '3d'
 
 # Prevent concurrent runs on the same branch — avoids git push conflicts
 # and double-posting to Instagram if schedule + dispatch overlap.
@@ -53,8 +57,21 @@ jobs:
           cache: pip
           cache-dependency-path: instagram/requirements.txt
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: pip install -r instagram/requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: instagram/studio-3d/package-lock.json
+
+      - name: Install 3D Studio dependencies
+        run: npm ci --prefix instagram/studio-3d
+
+      - name: Ensure Remotion headless Chromium
+        run: npx --prefix instagram/studio-3d remotion browser ensure
 
       # FIX: post_type input is passed via env var, NOT interpolated directly into shell,
       # preventing shell injection from workflow_dispatch inputs.
@@ -106,6 +123,8 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           POST_TYPE:         ${{ steps.post_type.outputs.type }}
           POST_LANG:         ${{ github.event.inputs.post_lang || 'en' }}
+          REEL_ENGINE:       ${{ github.event.inputs.reel_engine || '3d' }}
+          REMOTION_GL:       'swangle'
           RECOVERY_START:    ${{ secrets.RECOVERY_START }}
           BRAND_IB_URL:      ${{ secrets.BRAND_IB_URL }}
         run: python instagram/run_reel.py
